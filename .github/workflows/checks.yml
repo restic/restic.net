@@ -11,6 +11,9 @@ on:
     branches:
       - master
 
+permissions:
+  contents: read
+
 # debug GitHub Actions locally with 'act':
 # https://michaelheap.com/testing-github-actions-with-act/
 jobs:
@@ -19,7 +22,7 @@ jobs:
 
     steps:
       - name: Install Hugo
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: latest
 
@@ -30,7 +33,7 @@ jobs:
           echo "$HOME/bin" >> $GITHUB_PATH
 
       - name: Check out website
-        uses: actions/checkout@v1
+        uses: actions/checkout@v7
 
       - name: Build website
         run: |
