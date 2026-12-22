@@ -57,7 +57,7 @@ There are several ways to contact the restic project and its community:
  * If you would like to **chat** about restic with other users there is also the IRC channel `#restic` on `irc.libera.chat`, which you can [access through your browser](https://web.libera.chat/gamja/#restic) if you don't have an IRC client installed. Please note that support questions are preferably asked in the forum.
  * For **other project related inquiries** (**not** support requests), feel free to just write an e-mail to `alexander@bumpern.de` :)
 
-**Important**: If you discover something that you believe to be a possible critical security problem, please do **not** open a GitHub issue but send an email directly to `alexander@bumpern.de`. If possible, please encrypt your email using PGP ([CF8F18F2844575973F79D4E191A6868BD3F7A907](gpg-key-alex.asc)).
+**Important**: If you discover something that you believe to be a possible critical security problem, please refer to our [security policy](https://github.com/restic/restic/security).
 
 ## Talks
 
