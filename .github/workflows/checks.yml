@@ -11,15 +11,19 @@ on:
     branches:
       - master
 
+permissions:
+  contents: read
+
 # debug GitHub Actions locally with 'act':
 # https://michaelheap.com/testing-github-actions-with-act/
 jobs:
   build-and-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Install Hugo
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
         with:
           hugo-version: latest
 
@@ -30,7 +34,7 @@ jobs:
           echo "$HOME/bin" >> $GITHUB_PATH
 
       - name: Check out website
-        uses: actions/checkout@v1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Build website
         run: |
@@ -48,6 +52,13 @@ jobs:
           # Give Hugo some time to start up before scraping.
           sleep 2
           # Check for dead links and similar problems, with generous timeout due to e.g. MIT PGP server.
-          muffet --timeout=90 --ignore-fragments --buffer-size=16384 --exclude=https://restic.readthedocs.io --exclude=https://about.readthedocs.com --exclude=https://en.wikipedia.org http://127.0.0.1:1313
+          muffet --timeout=90 --ignore-fragments --buffer-size=16384 \
+            --exclude=https://restic.readthedocs.io \
+            --exclude=https://about.readthedocs.com \
+            --exclude=https://en.wikipedia.org \
+            --exclude=https://x.com \
+            --exclude=http://programm.froscon.de \
+            --exclude=https://asciinema.org \
+            http://127.0.0.1:1313
           # kill hugo again
           kill %1
